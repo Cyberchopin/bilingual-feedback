@@ -39,4 +39,15 @@ if __name__ == "__main__":
             except (ValueError, KeyError, TypeError, OSError, AttributeError):
                 sentiment, topic = "review", "other"
             results.append(dict(message=line.strip(), sentiment=sentiment, topic=topic))
-    print(json.dumps(dict(mode=model or "rules", counts=Counter(r["sentiment"] for r in results), rows=results), indent=2))
+    matrix = {topic: Counter(r["sentiment"] for r in results if r["topic"] == topic)
+              for topic in topics}
+    queues = {"review": "Check manually", "billing": "Check payment history",
+              "delivery": "Check tracking", "product": "Inspect reported defect",
+              "other": "Read original feedback"}
+    follow_up = []
+    for index, row in enumerate(results, 1):
+        if row["sentiment"] in ("negative", "mixed", "review"):
+            key = "review" if row["sentiment"] == "review" else row["topic"]
+            follow_up.append({"line": index, "action": queues[key]})
+    print(json.dumps(dict(mode=model or "rules", counts=Counter(r["sentiment"] for r in results),
+                          matrix=matrix, follow_up=follow_up, rows=results), indent=2))
