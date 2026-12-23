@@ -1,0 +1,36 @@
+{
+  "mode": "rules",
+  "counts": {
+    "positive": 1,
+    "negative": 2,
+    "mixed": 1,
+    "neutral": 1
+  },
+  "rows": [
+    {
+      "message": "\u7269\u6d41\u5f88\u5feb",
+      "sentiment": "positive",
+      "topic": "delivery"
+    },
+    {
+      "message": "Product arrived broken",
+      "sentiment": "negative",
+      "topic": "product"
+    },
+    {
+      "message": "\u9000\u6b3e\u592a\u6162",
+      "sentiment": "negative",
+      "topic": "billing"
+    },
+    {
+      "message": "Great product but slow delivery",
+      "sentiment": "mixed",
+      "topic": "delivery"
+    },
+    {
+      "message": "\u4f60\u597d",
+      "sentiment": "neutral",
+      "topic": "other"
+    }
+  ]
+}
