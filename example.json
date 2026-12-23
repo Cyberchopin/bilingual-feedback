@@ -1,11 +1,52 @@
 {
   "mode": "rules",
   "counts": {
-    "positive": 1,
-    "negative": 2,
+    "positive": 5,
+    "negative": 4,
     "mixed": 1,
-    "neutral": 1
+    "neutral": 2
   },
+  "matrix": {
+    "delivery": {
+      "positive": 2,
+      "mixed": 1,
+      "neutral": 1,
+      "negative": 1
+    },
+    "billing": {
+      "negative": 2,
+      "positive": 1
+    },
+    "product": {
+      "negative": 1,
+      "positive": 2
+    },
+    "other": {
+      "neutral": 1
+    }
+  },
+  "follow_up": [
+    {
+      "line": 2,
+      "action": "Inspect reported defect"
+    },
+    {
+      "line": 3,
+      "action": "Check payment history"
+    },
+    {
+      "line": 4,
+      "action": "Check tracking"
+    },
+    {
+      "line": 6,
+      "action": "Check payment history"
+    },
+    {
+      "line": 11,
+      "action": "Check tracking"
+    }
+  ],
   "rows": [
     {
       "message": "\u7269\u6d41\u5f88\u5feb",
@@ -31,6 +72,41 @@
       "message": "\u4f60\u597d",
       "sentiment": "neutral",
       "topic": "other"
+    },
+    {
+      "message": "\u6263\u8d39\u4e0d\u6ee1\u610f",
+      "sentiment": "negative",
+      "topic": "billing"
+    },
+    {
+      "message": "Fast delivery",
+      "sentiment": "positive",
+      "topic": "delivery"
+    },
+    {
+      "message": "\u4ea7\u54c1\u5f88\u597d",
+      "sentiment": "positive",
+      "topic": "product"
+    },
+    {
+      "message": "Where is my delivery?",
+      "sentiment": "neutral",
+      "topic": "delivery"
+    },
+    {
+      "message": "Refund was excellent",
+      "sentiment": "positive",
+      "topic": "billing"
+    },
+    {
+      "message": "\u5feb\u9012\u5ef6\u8fdf",
+      "sentiment": "negative",
+      "topic": "delivery"
+    },
+    {
+      "message": "I love this product",
+      "sentiment": "positive",
+      "topic": "product"
     }
   ]
 }
